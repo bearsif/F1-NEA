@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://c0npiac4x7uw3"]
+
+[ext_resource type="Texture2D" uid="uid://c1m5vk3rejca7" path="res://Assets/Images/Monaco.png" id="1_fv5kj"]
+[ext_resource type="Texture2D" uid="uid://2msta3ane5h5" path="res://Assets/Images/WaterBg.png" id="1_okhpi"]
+[ext_resource type="PackedScene" uid="uid://b7yvc0pjj1e00" path="res://Scenes/Car/Car.tscn" id="3_0ld5s"]
+[ext_resource type="Script" uid="uid://bgjb7775d0k5v" path="res://Scenes/Track/Hud.gd" id="4_0do6f"]
+
+[sub_resource type="GDScript" id="GDScript_0ld5s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m43f6"]
+bg_color = Color(1, 0, 0, 1)
+
+[node name="Track" type="Node" unique_id=906040289]
+script = SubResource("GDScript_0ld5s")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1938415544]
+position = Vector2(605, 323)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("1_okhpi")
+
+[node name="TrackImage" type="Sprite2D" parent="." unique_id=393987512]
+position = Vector2(575, 320)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_fv5kj")
+
+[node name="Car" parent="." unique_id=71891654 instance=ExtResource("3_0ld5s")]
+position = Vector2(403, 454)
+
+[node name="TrackCollision" type="StaticBody2D" parent="." unique_id=209584590]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="TrackCollision" unique_id=1244432146]
+position = Vector2(-8, -4)
+polygon = PackedVector2Array(345, 180, 299, 208, 250, 252, 207, 312, 191, 361, 187, 388, 198, 412, 223, 423, 263, 418, 353, 407, 408, 400, 443, 398, 464, 398, 478, 397, 507, 400, 571, 411, 684, 446, 725, 436, 753, 465, 720, 455, 687, 393, 672, 349, 673, 306, 689, 272, 726, 242, 780, 230, 858, 237, 953, 250, 916, 224, 883, 202, 747, 140, 730, 137, 680, 182, 643, 225, 604, 269, 548, 319, 513, 331, 497, 326, 465, 314, 426, 286, 389, 224, 365, 189)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="TrackCollision" unique_id=1661982470]
+polygon = PackedVector2Array(499, 180, 422, 66, 372, 37, 314, 51, 258, 78, 178, 138, 107, 227, 66, 326, 66, 408, 88, 480, 114, 508, 149, 523, 200, 541, 257, 542, 350, 529, 450, 515, 525, 522, 768, 601, 845, 618, 904, 613, 929, 593, 941, 577, 957, 548, 963, 506, 946, 469, 929, 445, 845, 379, 809, 349, 865, 358, 963, 366, 1004, 359, 1036, 342, 1069, 314, 1079, 272, 1074, 236, 1059, 197, 1029, 165, 977, 122, 930, 96, 814, 40, 756, 21, 708, 9, 654, 37, 597, 86, 503, 180, 524, -45, 1129, -13, 1177, 728, -21, 711, -49, 35, 259, -57, 413, -12)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=482075785]
+script = ExtResource("4_0do6f")
+
+[node name="DamageBar" type="ProgressBar" parent="HUD" unique_id=2039382405]
+offset_right = 287.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/fill = SubResource("StyleBoxFlat_m43f6")
+value = 100.0
+
+[node name="Velocity" type="Label" parent="HUD" unique_id=1439950730]
+offset_left = 1.0
+offset_top = 27.0
+offset_right = 41.0
+offset_bottom = 50.0
+text = "0"

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b7yvc0pjj1e00"]
+
+[ext_resource type="Script" uid="uid://c7wptq8fdtqfg" path="res://Scenes/Car/Car.gd" id="1_6tdsx"]
+[ext_resource type="Texture2D" uid="uid://bp84yrxsc04u7" path="res://Assets/Images/FerrariCar.png" id="2_6tdsx"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s3i71"]
+radius = 6.0
+
+[node name="Car" type="CharacterBody2D" unique_id=1700122250]
+collision_mask = 2
+script = ExtResource("1_6tdsx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1774076464]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_6tdsx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2135845907]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_s3i71")
