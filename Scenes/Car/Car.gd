@@ -7,7 +7,7 @@ signal speed_updated(updated_speed)
 
 @export var max_speed: float = 300.0
 @export var friction: float = 300.0
-@export var acceleration: float = 150.0
+@export var acceleration: float = 100
 @export var steer_strength: float = 6.0
 @export var min_steer_factor: float = 0.5
 @export var bounce_time: float = 0.8
@@ -52,8 +52,9 @@ func _physics_process(delta: float) -> void:
 		
 func take_damage(amount: float) -> void:
 	_health = clampf(_health - amount, 0.0, max_health)
+	max_speed = clampf((_health/100) * 300.0, 100.0, 300.0)
 	if _health <= 0:
-		_saved_position = global_position - Vector2(10, 10)
+		_saved_position = global_position - Vector2(20, 20)
 		_saved_rotation = global_rotation
 		_respawn()
 	health_updated.emit(_health)
@@ -62,6 +63,7 @@ func take_damage(amount: float) -> void:
 func apply_throttle(delta: float) -> void:
 	if _throttle > 0.0:
 		_speed += acceleration * delta
+		acceleration = ((300 - _speed)/ 300) * 150
 	else:
 		_speed -= friction * delta
 		
@@ -87,6 +89,7 @@ func _reset() -> void:
 func _respawn() -> void:
 	global_position = _saved_position
 	global_rotation = _saved_rotation
+	max_speed = 300
 	_health = 100
 	
 	
