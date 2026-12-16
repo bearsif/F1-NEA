@@ -1,17 +1,20 @@
 [gd_scene format=3 uid="uid://c0npiac4x7uw3"]
 
+[ext_resource type="Script" uid="uid://cd8qqugqronno" path="res://Scenes/Track/Track.gd" id="1_0do6f"]
 [ext_resource type="Texture2D" uid="uid://c1m5vk3rejca7" path="res://Assets/Images/Monaco.png" id="1_fv5kj"]
 [ext_resource type="Texture2D" uid="uid://2msta3ane5h5" path="res://Assets/Images/WaterBg.png" id="1_okhpi"]
 [ext_resource type="PackedScene" uid="uid://b7yvc0pjj1e00" path="res://Scenes/Car/Car.tscn" id="3_0ld5s"]
 [ext_resource type="Script" uid="uid://bgjb7775d0k5v" path="res://Scenes/Track/Hud.gd" id="4_0do6f"]
-
-[sub_resource type="GDScript" id="GDScript_0ld5s"]
+[ext_resource type="Script" uid="uid://c2tw1i2l2lhea" path="res://Scenes/Track/StartLine.gd" id="5_vfgym"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m43f6"]
 bg_color = Color(1, 0, 0, 1)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m43f6"]
+size = Vector2(12, 118)
+
 [node name="Track" type="Node" unique_id=906040289]
-script = SubResource("GDScript_0ld5s")
+script = ExtResource("1_0do6f")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1938415544]
 position = Vector2(605, 323)
@@ -24,7 +27,7 @@ scale = Vector2(0.8, 0.8)
 texture = ExtResource("1_fv5kj")
 
 [node name="Car" parent="." unique_id=71891654 instance=ExtResource("3_0ld5s")]
-position = Vector2(403, 454)
+position = Vector2(487, 457)
 
 [node name="TrackCollision" type="StaticBody2D" parent="." unique_id=209584590]
 collision_layer = 2
@@ -53,3 +56,25 @@ offset_top = 27.0
 offset_right = 41.0
 offset_bottom = 50.0
 text = "0"
+
+[node name="LapTime" type="Label" parent="HUD" unique_id=1008760924]
+offset_top = 55.0
+offset_right = 40.0
+offset_bottom = 78.0
+text = "0"
+
+[node name="FastestLap" type="Label" parent="HUD" unique_id=621040689]
+offset_top = 77.0
+offset_right = 40.0
+offset_bottom = 100.0
+text = "Fastest Lap: 0"
+
+[node name="StartLine" type="Area2D" parent="." unique_id=2053408346]
+position = Vector2(467, 423)
+script = ExtResource("5_vfgym")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StartLine" unique_id=1125458865]
+position = Vector2(-4, 32)
+shape = SubResource("RectangleShape2D_m43f6")
+
+[connection signal="body_entered" from="StartLine" to="." method="_on_start_line_body_entered"]

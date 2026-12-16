@@ -5,6 +5,7 @@ class_name Car
 signal health_updated(updated_health)
 signal speed_updated(updated_speed)
 
+
 @export var max_speed: float = 300.0
 @export var friction: float = 300.0
 @export var acceleration: float = 100
@@ -52,7 +53,7 @@ func _physics_process(delta: float) -> void:
 		
 func take_damage(amount: float) -> void:
 	_health = clampf(_health - amount, 0.0, max_health)
-	max_speed = clampf((_health/100) * 300.0, 100.0, 300.0)
+	max_speed = clampf((_health/100) * 300.0, 150.0, 300.0)
 	if _health <= 0:
 		_saved_position = global_position - Vector2(20, 20)
 		_saved_rotation = global_rotation

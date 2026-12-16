@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="godot-super-sprint-starter"
-run/main_scene="uid://c0npiac4x7uw3"
+run/main_scene="res://Scenes/Track/Track.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="uid://yyr47gbb1gym"
 
